@@ -6,3 +6,9 @@ gem 'sequel'
 gem 'sqlite3'
 gem 'rackup'
 gem 'sinatra-contrib'
+
+
+group :test do
+  gem 'rspec'
+  gem 'rack-test'
+end

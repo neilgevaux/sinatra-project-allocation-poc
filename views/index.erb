@@ -1,2 +1,8 @@
-<h1>Welcome!</h1>
-<p>This is the home page, successfully rendering a view!</p>
+<h1>CS Project Allocations</h1>
+
+<% @students.each do |student| %>
+  <ul>
+    <li> <%= student[:first_name] %></li>
+  </ul>
+
+<% end %>
