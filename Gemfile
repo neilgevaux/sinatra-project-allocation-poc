@@ -5,6 +5,7 @@ gem 'puma'
 gem 'sequel'
 gem 'sqlite3'
 gem 'rackup'
+gem 'rake'
 gem 'sinatra-contrib'
 
 

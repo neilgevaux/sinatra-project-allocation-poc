@@ -1,8 +1,85 @@
 <h1>CS Project Allocations</h1>
 
-<% @students.each do |student| %>
-  <ul>
-    <li> <%= student[:first_name] %></li>
-  </ul>
+<div class="card shadow-sm border-0 rounded-3 my-4">
+  <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+    <h5 class="mb-0 fw-semibold text-dark">Available Projects</h5>
+    <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-2">
+      <%= @projects.size %> Projects Available
+    </span>
+  </div>
 
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light text-secondary fs-7 border-bottom">
+        <tr>
+          <th scope="col" class="ps-4 py-3" style="width: 15%;">Project ID</th>
+          <th scope="col" class="py-3" style="width: 55%;">Title</th>
+          <th scope="col" class="py-3 pe-4" style="width: 30%;">Supervisor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @projects.each do |project| %>
+          <tr>
+            <td class="ps-4 text-muted"><%= project[:id] %></td>
+            <td class="fw-medium text-dark"><%= project[:title] %></td>
+            <td class="pe-4 text-secondary"><%= project[:supervisor_name] %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<form action="/run-matches" method="POST">
+  <button type="submit" class="btn btn-primary">Run Allocation Algorithm</button>
+</form>
+
+<hr>
+
+<h2>Final Project Allocations</h2>
+
+<% if @allocations.any? %>
+<div class="card shadow-sm border-0 rounded-3 my-4">
+  <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+    <h5 class="mb-0 fw-semibold text-dark">Final Project Allocations</h5>
+    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">
+      <%= @allocations.size %> Allocated
+    </span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light text-secondary fs-7 border-bottom">
+        <tr>
+          <th scope="col" class="ps-4 py-3" style="width: 25%;">Student</th>
+          <th scope="col" class="py-3" style="width: 50%;">Project Title</th>
+          <th scope="col" class="py-3 pe-4" style="width: 25%;">Supervisor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @allocations.any? %>
+          <% @allocations.each do |match| %>
+            <tr>
+              <td class="ps-4 fw-medium text-dark"><%= match[:student_name] %></td>
+              <td>
+                <span class="d-inline-block text-truncate" style="max-width: 500px;" title="<%= match[:project_title] %>">
+                  <%= match[:project_title] %>
+                </span>
+              </td>
+              <td class="pe-4 text-secondary"><%= match[:supervisor_name] %></td>
+            </tr>
+          <% end %>
+        <% else %>
+          <tr>
+            <td colspan="3" class="text-center py-5 text-muted">
+              <em>No allocations generated yet. Run the algorithm above to generate pairings.</em>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<% else %>
+  <p>Click the button to run the algorithm</p>
 <% end %>
